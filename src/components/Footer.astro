@@ -1,0 +1,22 @@
+---
+const repo = "https://github.com/nocosheet/nocosheet";
+---
+
+<footer class="container">
+  <span>© {new Date().getFullYear()} nocosheet. Open source.</span>
+  <a href={repo} rel="noopener">GitHub</a>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  a:hover {
+    color: var(--fg);
+  }
+</style>

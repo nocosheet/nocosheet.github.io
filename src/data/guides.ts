@@ -1,0 +1,173 @@
+export type Lesson = { slug: string; title: string; summary: string };
+export type Guide = { slug: string; title: string; summary: string; lessons: Lesson[] };
+
+const lesson = (slug: string, title: string, summary: string): Lesson => ({ slug, title, summary });
+
+export const guides: Guide[] = [
+  {
+    slug: "getting-started",
+    title: "Getting started",
+    summary: "Sign in, find your way around the workspace and install nocosheet as an app.",
+    lessons: [
+      lesson("sign-in-and-tour", "Sign in and tour the workspace", "Sign in with your email or username, then take a look at the workspace home: your role, table and member counts, and recently changed tables. The sidebar and search take you anywhere else."),
+      lesson("install-as-an-app", "Install nocosheet as an app", "Install nocosheet from Chrome's address bar so it opens in its own window and appears in your app launcher. On a phone, use Add to Home Screen from the browser menu."),
+    ],
+  },
+  {
+    slug: "tables",
+    title: "Tables",
+    summary: "Create tables, organise them in the sidebar and keep track of changes.",
+    lessons: [
+      lesson("create-a-table", "Create a table with the guided setup", "A table is created in two steps: first its icon and name, then its columns. Pick a title column, which names each record, and finish."),
+      lesson("group-tables", "Group tables in the sidebar", "Give tables a group such as Sales or Delivery to keep a busy sidebar tidy. You can change or clear a table's group from its definition at any time."),
+      lesson("hide-a-table", "Hide a table", "Hiding a table removes it from the sidebar, search and favorites. Administrators still find it under All tables. Hiding is not a lock, so use access profiles to restrict a table."),
+      lesson("audit-a-table", "Audit changes to a table", "Turn on auditing for a table and every record created, edited, deleted or restored is logged with who did it and what changed. Entries are kept for 30 days."),
+      lesson("create-from-a-template", "Create tables from a template", "Start with a ready-made set of tables, columns and views, with or without sample data."),
+      lesson("create-columns-from-a-csv", "Create columns from a CSV file", "Paste or upload a CSV while creating a table. Column types are guessed from the data, and you can rename, retype or skip columns before creating them. This creates columns only, not records."),
+      lesson("browse-all-tables", "Find and open tables from All tables", "All tables lists every table with search, sorting and paging. Open a table's overview to see its record and column counts and jump to its records or views."),
+      lesson("favorite-tables", "Favorite tables and the table menu", "Add the tables you use most to your own favorites at the top of the sidebar. The table menu also copies a link, opens a new tab and edits the definition."),
+    ],
+  },
+  {
+    slug: "columns",
+    title: "Columns",
+    summary: "Choose the right type for every field and set the rules its values must follow.",
+    lessons: [
+      lesson("add-a-column", "Add a column", "Add a column from the end of the grid header with a name, icon, description and type. It appears in the grid and the record form straight away."),
+      lesson("choose-a-column-type", "Choose a column type", "Text, number, checkbox, choice, date and time, file, link and more. The type decides how a value is stored, checked and shown, and it can't be changed later."),
+      lesson("choice-columns", "Choice columns", "Use single or multiple select when a field has a fixed set of answers. Add the choices, pick a default, and each value shows as a badge."),
+      lesson("number-columns", "Number columns", "Currency, rating, integer, decimal and percent columns each have their own settings, such as the currency, decimal places or maximum number of stars."),
+      lesson("link-to-another-table", "Link to another table", "Connect a record to a record in another table and pick it by name. You choose what happens when the linked record is deleted."),
+      lesson("required-and-unique", "Required and unique columns", "A required column can't be left empty and a unique column can't repeat a value. A refused record keeps the form open and tells you why."),
+      lesson("check-expression", "Add a rule to a column", "A check expression is a condition every value must satisfy, such as a discount of at most 50. A value that breaks it is refused with a message naming the rule."),
+      lesson("computed-column", "Computed columns", "A computed column works out its value from other columns, such as an amount with tax. It is read-only and updates when its inputs change."),
+      lesson("edit-a-column", "Edit a column", "Rename a column, change its icon or description and adjust its settings from the header menu."),
+      lesson("hide-a-column", "Hide a column", "Hide a column to keep the grid tidy without deleting anything. It stays in every record and can be shown again from the View menu."),
+      lesson("filter-and-sort-settings", "Control filtering and sorting", "Decide per column whether people can filter or sort by it."),
+      lesson("title-column", "Choose the title column", "The title column names each record, and is what other tables show when they link to it."),
+      lesson("reorder-columns", "Reorder columns", "Drag columns in the table definition or by their headers in the grid. The order is saved for everyone and followed by the record form."),
+      lesson("delete-and-restore-a-column", "Delete and restore a column", "A deleted column is kept for 30 days and can be restored with all of its values."),
+    ],
+  },
+  {
+    slug: "records",
+    title: "Records",
+    summary: "Add, edit, duplicate and delete the rows in your tables.",
+    lessons: [
+      lesson("add-a-record-with-the-form", "Add a record with the form", "The form shows a field for every column, marks the required ones and saves only when every value fits its column."),
+      lesson("add-rows-in-the-grid", "Add rows in the grid", "New row adds a draft at the top of the grid. Fill in the cells, then save or discard it."),
+      lesson("edit-cells-in-the-grid", "Edit cells in the grid", "Double-click a cell to edit it. Each change is saved as soon as you finish it, and Escape cancels."),
+      lesson("open-and-edit-a-record", "Open and edit a record", "Open a record in a side panel to see every column at once and edit several values before saving."),
+      lesson("duplicate-a-record", "Duplicate a record", "Start a new record as a copy of an existing one and change only what differs."),
+      lesson("right-click-menu", "The right-click menu", "Right-click a cell to open the record, edit the cell, copy the value, ID or JSON, or delete the record."),
+      lesson("delete-records", "Select and delete records", "Select one, several or all rows on a page and move them to the trash, where they can be restored."),
+      lesson("pages-and-rows-per-page", "Pages and rows per page", "Show 10, 25, 50 or 100 rows at a time and move between pages."),
+      lesson("totals-row", "The totals row", "The bottom row sums currency, averages percentages and counts values in other columns."),
+    ],
+  },
+  {
+    slug: "find-data",
+    title: "Find your data",
+    summary: "Search, filter and sort to get to the records you need.",
+    lessons: [
+      lesson("search-records", "Search records", "Search looks through the columns marked as searchable and ignores capital letters."),
+      lesson("filter-records", "Filter records", "Add a rule with a column, an operator and a value to show only the records that match."),
+      lesson("combine-filters", "Combine filters", "Use up to ten rules together. A record has to match all of them."),
+      lesson("filter-by-type", "Filters for every column type", "The operators follow the column type: text, numbers, dates and checkboxes are each compared in their own way."),
+      lesson("sort-a-column", "Sort a column", "Sort ascending or descending from a column's header menu, and choose the same option again to turn it off."),
+      lesson("search-filter-and-sort-together", "Search, filter and sort together", "All three work together and are kept in the page address, so you can reload or share exactly what you see."),
+    ],
+  },
+  {
+    slug: "views",
+    title: "Views",
+    summary: "Save a set of columns and filters and open it again in one click.",
+    lessons: [
+      lesson("switch-between-views", "Switch between views", "A view shows chosen columns and only the records that match its rules. It does not copy data, so changes show up everywhere."),
+      lesson("create-a-view", "Create a view", "Administrators name a view, pick its columns and add filters. Columns and filters are fixed once the view is created."),
+      lesson("work-inside-a-view", "Work inside a view", "Search, filter, sort, edit cells and add records without leaving the view."),
+      lesson("manage-views", "The list of views", "See every view of a table, search and sort them, and delete several at once."),
+      lesson("edit-a-view", "Edit a view", "Change a view's name, icon or description."),
+      lesson("delete-a-view", "Delete a view", "Deleting a view removes only the saved view. The records stay where they are."),
+    ],
+  },
+  {
+    slug: "import-export",
+    title: "Import and export",
+    summary: "Bring records in from a spreadsheet and take them out as CSV.",
+    lessons: [
+      lesson("import-a-csv-file", "Import records from a CSV file", "Upload a CSV, check the preview and import up to 100 records at a time from a file of up to 5 MB."),
+      lesson("paste-data", "Paste data to import", "Copy rows from a spreadsheet and paste them straight into the import panel."),
+      lesson("match-columns", "Match your columns", "When headings differ from your column names, choose where each one goes or leave it out."),
+      lesson("fix-problem-data", "Fix problem data", "Imports are all or nothing. Rows that don't fit are listed with the reason so you can fix the file and try again."),
+      lesson("export-records", "Export records to CSV", "Download every record in a table as a CSV file. Export works offline too."),
+      lesson("export-a-selection-or-view", "Export a selection or a view", "Export only the rows you tick, or exactly the columns and records a view shows."),
+    ],
+  },
+  {
+    slug: "assistant",
+    title: "Assistant",
+    summary: "Describe what you want to see and let the assistant set up the grid. It needs a connection and an AI key.",
+    lessons: [
+      lesson("ask-the-assistant", "Ask the assistant", "Type a request in plain language and it becomes an ordinary filter you can inspect, change or reset."),
+      lesson("sort-search-and-clear", "Sort, search and clear", "The assistant can also sort the grid, search it and clear everything again. Each request starts fresh."),
+      lesson("what-the-assistant-wont-do", "What the assistant won't do", "The assistant is read-only. It never adds, edits or deletes records, and it does not work offline."),
+    ],
+  },
+  {
+    slug: "trash",
+    title: "Trash",
+    summary: "Deleted records and tables are kept for 30 days and can be restored.",
+    lessons: [
+      lesson("deleted-records", "Deleted records", "See what was deleted from a table, when, by whom and when it will be removed for good."),
+      lesson("restore-a-record", "Restore a record", "Open a deleted record to check it, then restore it from the record or straight from the list."),
+      lesson("delete-and-restore-a-table", "Delete and restore a table", "A deleted table keeps its columns, views and records for 30 days and comes back intact."),
+    ],
+  },
+  {
+    slug: "offline",
+    title: "Offline",
+    summary: "Keep working without a connection and sync when you reconnect.",
+    lessons: [
+      lesson("keep-working-offline", "Keep working offline", "Tables you have opened are stored in the browser, so you can browse, search, filter and sort them offline."),
+      lesson("add-and-edit-offline", "Add and edit records offline", "Changes are saved on your device and sent to the server by themselves when the connection returns."),
+      lesson("what-needs-a-connection", "What needs a connection", "Importing, adding columns and creating tables need the server. nocosheet tells you when something is unavailable."),
+      lesson("clear-the-local-cache", "Clear the local cache", "Remove the browser's cached copy of your data and download it fresh."),
+    ],
+  },
+  {
+    slug: "workspace",
+    title: "Workspace",
+    summary: "The home page, appearance settings and quick navigation.",
+    lessons: [
+      lesson("the-workspace-home", "The workspace home", "Home shows your tables, members, access level and recently changed tables."),
+      lesson("color-mode-and-accent", "Color mode and accent color", "Choose light, dark or system colors and an accent. These settings are yours alone and saved in your browser."),
+      lesson("font-corners-and-sidebar", "Font, corners and sidebar", "Pick a font, square or rounded corners and how the sidebar starts."),
+      lesson("search-and-the-sidebar", "Search and the sidebar", "Press Command K or Control K to jump to any table or setting, and Command B or Control B to collapse the sidebar."),
+    ],
+  },
+  {
+    slug: "access-control",
+    title: "Access control",
+    summary: "Decide what each member can do with access profiles.",
+    lessons: [
+      lesson("access-profiles", "Access profiles", "Built-in profiles such as Editor, Contributor and Viewer set what members can do. Administrators can always do everything."),
+      lesson("create-an-access-profile", "Create an access profile", "Make your own profile for a team, with a name and a description."),
+      lesson("set-workspace-wide-access", "Set workspace-wide access", "Choose who can view, create, edit, delete and export records across every table."),
+      lesson("table-overrides", "Give one table different access", "Override a profile for a single table, for example to close it off completely."),
+      lesson("default-and-delete", "Default profile and deleting a profile", "Members without a profile get the default one. A profile that is the default or still assigned can't be deleted."),
+    ],
+  },
+  {
+    slug: "accounts",
+    title: "Your account",
+    summary: "Manage your profile, sign-in methods and devices.",
+    lessons: [
+      lesson("edit-your-profile", "Edit your profile", "Change your photo, name, username and email from Account Settings."),
+      lesson("change-your-password", "Change your password", "Set a new password and, if you like, sign out your other devices at the same time."),
+      lesson("your-devices", "See where you are signed in", "Review active sessions and sign out the ones you don't recognise."),
+      lesson("add-a-passkey", "Add a passkey", "Sign in with your fingerprint, face or screen lock instead of a password."),
+      lesson("two-factor-authentication", "Two-factor authentication", "Add a code from an authenticator app as a second step, with backup codes in case you lose your phone."),
+    ],
+  },
+];

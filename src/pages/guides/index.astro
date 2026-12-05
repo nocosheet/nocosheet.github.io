@@ -1,0 +1,89 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { guides } from "../../data/guides";
+---
+
+<Layout title="Guides: nocosheet" description="Short narrated videos that show how to do each task in nocosheet.">
+  <Header />
+  <main class="container">
+    <h1>Guides</h1>
+    <p class="lead">Short narrated videos, one task each. Pick a topic to read what each feature does and watch it in use.</p>
+    <ul>
+      {guides.map((guide) => (
+        <li>
+          <a href={`/guides/${guide.slug}/`}>
+            <img src={`/videos/${guide.slug}/${guide.lessons[0].slug}.webp`} width="1280" height="720" alt="" loading="lazy" />
+            <div>
+              <h2>{guide.title}</h2>
+              <p>{guide.summary}</p>
+              <span>{guide.lessons.length} videos</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  main {
+    padding-block: 7rem 4rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .lead {
+    max-width: 36rem;
+    margin-top: 0.75rem;
+    color: var(--muted);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  a:hover {
+    border-color: var(--border-strong);
+    background: var(--hover);
+  }
+  img {
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--border);
+  }
+  div {
+    padding: 1rem;
+  }
+  h2 {
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+  }
+  p {
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  span {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+</style>
